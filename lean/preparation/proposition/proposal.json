@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L=\\{0,1,\\ldots,24\\}$.",
+      "id": "order-and-labels",
+      "lean_fragment": "abbrev ChernevOrder25.Cell := Fin 25 × Fin 25 × Fin 25",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each ordered row-column pair has at most one specified entry and contributes one cell when specified.",
+      "id": "partial-filling-and-count",
+      "lean_fragment": "∀ i j k l : Fin 25, (i, j, k) ∈ cells → (i, j, l) ∈ cells → k = l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that every specified entry $k$ at $(i,j)$ satisfies $e(i)e(j)=e(k)$.",
+      "id": "realization",
+      "lean_fragment": "∃ e : Fin 25 ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A filling is identifying if at least one group realizes it and any two groups that realize it are isomorphic.",
+      "id": "identification",
+      "lean_fragment": "(∃ (G : Type) (_ : Group G), ChernevOrder25.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevOrder25.Realizes cells G → ChernevOrder25.Realizes cells H → Nonempty (G ≃* H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the minimum number of specified cells in an identifying filling?",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast ChernevOrder25.identifyingSizes 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-775ca8d9d299dbb9906105097d2cd8ea98746546",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the exact value three. It requires a three-cell identifying filling and a lower bound on the size of every identifying filling.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev identify the higher-order direction in Section 6. TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22 supplies the order-25 proof in ChernevCayley.a_order25.",
+      "motivation": "A partial Cayley table records only selected products. The minimum measures how many such products can force a single group isomorphism type at order 25.",
+      "statement": "Let $L=\\{0,1,\\ldots,24\\}$. A partial Cayley-table filling assigns a label in $L$ to each specified ordered pair $(i,j)\\in L\\times L$. A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that every specified entry $k$ at $(i,j)$ satisfies $e(i)e(j)=e(k)$.\n\nA filling is identifying if at least one group realizes it and any two groups that realize it are isomorphic. What is the minimum number of specified cells in an identifying filling?",
+      "title": "Chernev and Chernev’s minimum identifying Cayley-table filling at order 25"
+    },
+    "zh": {
+      "contribution": "形式化命题刻画最小值恰为 3，既要求存在一个恰填三格的可识别填充，也要求任意可识别填充至少填三格。",
+      "credit": "Andrey M. Chernev 与 Nikolay A. Chernev 在第 6 节提出计算更高阶情形这一研究方向。TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 中的 ChernevCayley.a_order25 给出 25 阶的证明。",
+      "motivation": "部分凯莱表只记录若干乘积。本题的最小值衡量在 25 阶群中，至少需要知道多少个乘积才能确定一个群的同构类型。",
+      "statement": "取标签集 $L=\\{0,1,\\ldots,24\\}$。凯莱表的部分填充给每个指定的有序对 $(i,j)\\in L\\times L$ 赋一个 $L$ 中的标签。若存在双射 $e\\colon L\\to G$，使得每个填在 $(i,j)$ 处的指定表项 $k$ 都满足 $e(i)e(j)=e(k)$，则称群 $G$ 实现该填充。\n\n若一个填充至少可由一个群实现，且任意两个实现它的群都同构，则称该填充可识别群。可识别群的填充最少需要指定多少个格子？",
+      "title": "A. M. Chernev 与 N. A. Chernev 的 25 阶群凯莱表最少填格问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090532-81CB-ChernevCayleyOrder25MinimumIdentifyingFilling",
+  "review_scope": {
+    "boundary_cases": "The target includes empty, singleton and two-cell fillings and allows repeated labels across positions. The bijection leaves the identity label free.",
+    "correspondence": {
+      "conclusion": "Three is an attainable number of cells and a lower bound on the number of cells in every identifying filling of order 25.",
+      "correspondence": "The partial function corresponds to its finite graph of triples. Shared relabeling is equivalent to one bijection, pairwise multiplicative equivalence expresses unique isomorphism type, and IsLeast expresses the required attained optimum.",
+      "definitions": "A functional finite set of row, column and product triples represents a partial Cayley table. A realization is a bijection of shared labels respecting all products. Identification means exactly one realizing isomorphism type.",
+      "hypotheses": "The table uses 25 labels, each ordered position specifies at most one entry, and every realizing group respects every specified product through a shared bijection.",
+      "reviewer": "site-review-E_26kxR_2gC5gchhJZUSsAPOrLP1hNgFzv3pHpgbsFg",
+      "scope": "The proposition resolves the order-25 instance of the first research direction. The paper gives small-order results through order 23, and the numerical value at 25 comes from the fixed TrureTuring theorem.",
+      "source_statement": "Chernev and Chernev, arXiv:2611.25532v1, Section 6 final paragraph, first research direction, printed and PDF page 7. The frozen problem takes order 25. Sections 2 and 4 give the table and relabeling conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proof adapter uses ChernevCayley.a_order25 at 837f9c718ae0607cf45876459311ba4677717d22 and transports its infimum to an attained least element.",
+    "domains": "Finite partial tables on the 25 shared labels of Fin 25, all groups realizable through a bijection with those labels, and natural-number counts of specified cells.",
+    "nonvacuity": "Identification includes existence explicitly. The specific triples (1,1,2), (2,2,4), and (4,2,6) have a realization in the cyclic group and force cyclicity in every realization.",
+    "preparer": "site-publication-775ca8d9d299dbb9906105097d2cd8ea98746546",
+    "reviewer": "site-review-E_26kxR_2gC5gchhJZUSsAPOrLP1hNgFzv3pHpgbsFg",
+    "source_sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3",
+    "target_digest": "9b965b922c2a2b5f33be731457b13bea3ca7136545934a26a47889ccfaaddce6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7), specialized to order 25. §5, Table 1, on the same page gives values through order 23.",
+    "path": "README.md",
+    "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev give the small-order values in §5, Table 1, and ask for the higher-order values in §6. TrureTuring (The Omega Institute) proves the exact value at order 25 in ChernevCayley.a_order25, with a three-cell cyclic witness and an exhaustive lower bound for fillings with at most two cells.",
+    "revision": "775ca8d9d299dbb9906105097d2cd8ea98746546",
+    "sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3"
+  },
+  "source_digest": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3",
+  "sources": {
+    "README.md": {
+      "sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- One shared set of 25 labels indexes rows, columns and products. -/\nabbrev ChernevOrder25.Cell := Fin 25 × Fin 25 × Fin 25\n\n/-- Each specified ordered row-column pair has one product label. -/\ndef ChernevOrder25.IsFunctional (cells : Finset ChernevOrder25.Cell) : Prop :=\n  ∀ i j k l : Fin 25, (i, j, k) ∈ cells → (i, j, l) ∈ cells → k = l\n\n/-- A single bijection labels the whole group and respects all specified products. -/\ndef ChernevOrder25.Realizes (cells : Finset ChernevOrder25.Cell) (G : Type) [Group G] : Prop :=\n  ∃ e : Fin 25 ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2\n\n/-- A filling identifies a group if it has a realization and all realizations are isomorphic. -/\ndef ChernevOrder25.Identifies (cells : Finset ChernevOrder25.Cell) : Prop :=\n  (∃ (G : Type) (_ : Group G), ChernevOrder25.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevOrder25.Realizes cells G → ChernevOrder25.Realizes cells H → Nonempty (G ≃* H)\n\ndef ChernevOrder25.identifyingSizes : Set ℕ :=\n  {k | ∃ cells : Finset ChernevOrder25.Cell,\n    ChernevOrder25.IsFunctional cells ∧ ChernevOrder25.Identifies cells ∧ cells.card = k}\n\n/-- The order-25 case of Chernev and Chernev's first research direction in §6. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast ChernevOrder25.identifyingSizes 3\n",
+    "state": "preparing",
+    "target_digest": "9b965b922c2a2b5f33be731457b13bea3ca7136545934a26a47889ccfaaddce6"
+  },
+  "target_id": "proposition"
+}
