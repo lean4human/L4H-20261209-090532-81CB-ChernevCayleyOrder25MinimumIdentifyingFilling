@@ -24,6 +24,30 @@
           "value": "这个最小值衡量至少需要多少个乘法表项才能确定群的同构类型。25 阶有两种可能的类型，即循环群和两个 5 阶循环群的直积。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes empty, singleton and two-cell fillings and allows repeated labels across positions. The bijection leaves the identity label free.",
+        "correspondence": {
+          "conclusion": "Three is an attainable number of cells and a lower bound on the number of cells in every identifying filling of order 25.",
+          "correspondence": "The partial function corresponds to its finite graph of triples. Shared relabeling is equivalent to one bijection, pairwise multiplicative equivalence expresses unique isomorphism type, and IsLeast expresses the required attained optimum.",
+          "definitions": "A functional finite set of row, column and product triples represents a partial Cayley table. A realization is a bijection of shared labels respecting all products. Identification means exactly one realizing isomorphism type.",
+          "hypotheses": "The table uses 25 labels, each ordered position specifies at most one entry, and every realizing group respects every specified product through a shared bijection.",
+          "reviewer": "site-review-E_26kxR_2gC5gchhJZUSsAPOrLP1hNgFzv3pHpgbsFg",
+          "scope": "The proposition resolves the order-25 instance of the first research direction. The paper gives small-order results through order 23, and the numerical value at 25 comes from the fixed TrureTuring theorem.",
+          "source_statement": "Chernev and Chernev, arXiv:2611.25532v1, Section 6 final paragraph, first research direction, printed and PDF page 7. The frozen problem takes order 25. Sections 2 and 4 give the table and relabeling conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof adapter uses ChernevCayley.a_order25 at 837f9c718ae0607cf45876459311ba4677717d22 and transports its infimum to an attained least element.",
+        "domains": "Finite partial tables on the 25 shared labels of Fin 25, all groups realizable through a bijection with those labels, and natural-number counts of specified cells.",
+        "evidence": {
+          "audit_sha256": "03e2f08970324d6ae0fbeb41add13b4f73389daf7d86b6940c4f2f7afb3a62f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "013d2ab9be8d5e2909a52ff2e6030eba13a18ddfeb54f863322dfca6c671d108"
+        },
+        "nonvacuity": "Identification includes existence explicitly. The specific triples (1,1,2), (2,2,4), and (4,2,6) have a realization in the cyclic group and force cyclicity in every realization.",
+        "preparer": "site-publication-775ca8d9d299dbb9906105097d2cd8ea98746546",
+        "reviewer": "site-review-E_26kxR_2gC5gchhJZUSsAPOrLP1hNgFzv3pHpgbsFg",
+        "source_sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3",
+        "target_digest": "9b965b922c2a2b5f33be731457b13bea3ca7136545934a26a47889ccfaaddce6"
+      },
       "source": {
         "authors": [
           "Andrey M. Chernev",
@@ -35,7 +59,7 @@
         "revision": "775ca8d9d299dbb9906105097d2cd8ea98746546",
         "sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b965b922c2a2b5f33be731457b13bea3ca7136545934a26a47889ccfaaddce6"
     }
   }

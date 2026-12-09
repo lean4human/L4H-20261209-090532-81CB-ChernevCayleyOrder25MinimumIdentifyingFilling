@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Labels can recur within a triple or across triples. The endpoints 0 and 24 are available in every coordinate.",
+      "clause": "order-and-labels",
+      "conclusion": "The type of a cell is the set of ordered triples of the shared labels, so every cell used in the target lies in the order-25 setting.",
+      "definitions": "The three components of a cell are the row label, the column label, and the product label, in that order.",
+      "dependencies": "The label and cell types depend only on Mathlib's Fin and the product type. The frozen target imports Mathlib.",
+      "hypotheses": "The number 25 is fixed by the specialization of the higher-order question. A group of any other cardinality cannot admit the required bijection.",
+      "nonvacuity": "The label set has 25 elements. The cyclic group of order 25 admits a bijection with it and can realize constraints such as the empty filling.",
+      "quantifiers": "All three coordinates range over the same 25 labels, and the realization quantifies over a bijection from that label set to the entire group.",
+      "scope_and_credit": "Section 2, Definitions 2 and 3 give the table coordinates and the meaning of order. Order 25 specializes Chernev and Chernev's first direction in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty filling is functional. Distinct ordered positions count independently, even when their values coincide or the positions are transposes.",
+      "clause": "partial-filling-and-count",
+      "conclusion": "Each specified location contributes exactly one to the count used in identifyingSizes, through the condition cells.card = k.",
+      "definitions": "A finite set of triples satisfying IsFunctional is the graph of a partial function on ordered pairs. Its cardinality equals the number of specified pairs.",
+      "dependencies": "The frozen definitions use Finset membership, equality, and Finset.card. Upstream Filling 25 stores the same triples and functionality.",
+      "hypotheses": "Whenever two triples specify a value at the same row and column, the Lean condition forces the two values to agree.",
+      "nonvacuity": "For instance, the singleton containing (1, 1, 2) is a functional filling of size one, and the cyclic group of order 25 realizes it.",
+      "quantifiers": "The sizing set ranges over every finite set of cell triples. Functionality compares every pair of proposed values at each ordered row-column pair.",
+      "scope_and_credit": "Section 2, Definition 2, and Section 4, step 2, justify the table interpretation. The Lean set representation preserves the paper's unit of counting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unspecified entries impose no further constraints. The identity can appear at any label, subject to the same specified product equations.",
+      "clause": "realization",
+      "conclusion": "Any such bijection yields a Cayley table extending the filling. Conversely, the shared enumeration of any extending Cayley table supplies that bijection.",
+      "definitions": "Realizes identifies the row, column and product labels with group elements using the same equivalence, and multiplies the row element by the column element.",
+      "dependencies": "Realizes uses a Mathlib equivalence and group multiplication. The upstream Realizes predicate has the same product equations on the same triples.",
+      "hypotheses": "The carrier has a Group instance and the bijection forces its cardinality to be 25. Every specified equality must hold in that group.",
+      "nonvacuity": "For the empty filling every bijection to an order-25 group is a realization. The three-cell witness also has a realization under the residue labels in the cyclic group.",
+      "quantifiers": "For a fixed group and filling, one bijection is chosen before quantifying over every specified cell. Each group may use its own bijection.",
+      "scope_and_credit": "Section 2, Definition 2 fixes multiplication order. Section 4, steps 3 and 4 allow a simultaneous renumbering of all labels when testing a constraint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An inconsistent filling fails the existence conjunct. The empty filling has both a cyclic and an elementary abelian realization of order 25.",
+      "clause": "identification",
+      "conclusion": "The set of realizing isomorphism types has exactly one member. This follows from the existence conjunct and the pairwise isomorphism conjunct.",
+      "definitions": "Nonempty (G ≃* H) expresses existence of a group isomorphism. The two realization bijections may differ even when the groups are isomorphic.",
+      "dependencies": "The predicate uses frozen Realizes and Mathlib group isomorphisms. Its two conjuncts are definitionally those of upstream Identifies after packaging the cells.",
+      "hypotheses": "Each group under comparison must realize the entire filling. Every finite order-25 group has a representative on Fin 25 by transporting its group law.",
+      "nonvacuity": "The three cyclic-witness cells are realized modulo 25 and force every realizing group to contain an element of order 25, giving a single isomorphism type.",
+      "quantifiers": "Identifies first asks for one realizing group, then compares every pair of groups under the hypothesis that both realize the same filling.",
+      "scope_and_credit": "Section 4, step 1 compares groups up to isomorphism and steps 3 and 4 count compatible types. The target specializes that criterion to order 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes zero, one and two cells. The upper bound is attained by one filling, and all larger sizes remain eligible for comparison.",
+      "clause": "attained-minimum",
+      "conclusion": "The proposition says that some qualifying filling has exactly three specified cells and that every qualifying filling has at least three.",
+      "definitions": "The sizes are natural-number counts of specified ordered row-column positions. The target proposes the concrete value 3 for the order-25 minimum.",
+      "dependencies": "The target uses Mathlib IsLeast. The separate proof uses the equal upstream size set, ChernevCayley.a_order25, and the natural-number infimum membership and bound lemmas.",
+      "hypotheses": "The only eligible counts are those of functional fillings with an existing realization and a unique realizing isomorphism type.",
+      "nonvacuity": "The upstream witness is realized in the cyclic group and is identifying. In the adapter, a positive natural-number infimum independently ensures the size set is nonempty.",
+      "quantifiers": "IsLeast requires membership of 3 in the size set and a bound 3 ≤ k for every member k. Membership quantifies existentially over functional identifying fillings.",
+      "scope_and_credit": "Chernev and Chernev ask for higher orders in Section 6, and Table 1 ends at order 23. The exact order-25 answer 3 is credited to the fixed TrureTuring proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "013d2ab9be8d5e2909a52ff2e6030eba13a18ddfeb54f863322dfca6c671d108",
+  "repository": "lean4human/L4H-20261209-090532-81CB-ChernevCayleyOrder25MinimumIdentifyingFilling",
+  "reviewer_operation": "site-review-E_26kxR_2gC5gchhJZUSsAPOrLP1hNgFzv3pHpgbsFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete archived arXiv v1 PDF with the manuscript and Lean target at 775ca8d9d299dbb9906105097d2cd8ea98746546. Definition 2 fixes product order and shared numbering, Definition 3 fixes the meaning of order, and Section 4 steps 1 through 4 justify counting realizing types under a shared relabeling. The Lean proposition preserves the partial-function requirement, the existence and uniqueness of a realizing isomorphism type, and both membership and minimality for the proposed value 3. Section 6 supplies the higher-order question, and the order-25 answer comes from the fixed TrureTuring theorem.",
+  "source_digest": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3",
+  "target_id": "proposition"
+}
