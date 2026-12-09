@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090532-81CB-ChernevCayleyOrder25MinimumIdentifyingFilling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L=\\{0,1,\\ldots,24\\}$. A partial Cayley-table filling assigns a label in $L$ to each specified ordered pair $(i,j)\\in L\\times L$. A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that every specified entry $k$ at $(i,j)$ satisfies $e(i)e(j)=e(k)$.\n\nA filling is identifying if at least one group realizes it and any two groups that realize it are isomorphic. What is the minimum number of specified cells in an identifying filling?",
+          "title": "Chernev and Chernev’s minimum identifying Cayley-table filling at order 25",
+          "value": "The minimum measures how many multiplication-table entries suffice to force a single isomorphism type. At order 25 the possible types are the cyclic group and the product of two cyclic groups of order five."
+        },
+        "zh": {
+          "statement": "取标签集 $L=\\{0,1,\\ldots,24\\}$。凯莱表的部分填充给每个指定的有序对 $(i,j)\\in L\\times L$ 赋一个 $L$ 中的标签。若存在双射 $e\\colon L\\to G$，使得每个填在 $(i,j)$ 处的指定表项 $k$ 都满足 $e(i)e(j)=e(k)$，则称群 $G$ 实现该填充。\n\n若一个填充至少可由一个群实现，且任意两个实现它的群都同构，则称该填充可识别群。可识别群的填充最少需要指定多少个格子？",
+          "title": "A. M. Chernev 与 N. A. Chernev 的 25 阶群凯莱表最少填格问题",
+          "value": "这个最小值衡量至少需要多少个乘法表项才能确定群的同构类型。25 阶有两种可能的类型，即循环群和两个 5 阶循环群的直积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrey M. Chernev",
+          "Nikolay A. Chernev"
+        ],
+        "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7), specialized to order 25. §5, Table 1, on the same page gives values through order 23.",
+        "path": "README.md",
+        "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev give the small-order values in §5, Table 1, and ask for the higher-order values in §6. TrureTuring (The Omega Institute) proves the exact value at order 25 in ChernevCayley.a_order25, with a three-cell cyclic witness and an exhaustive lower bound for fillings with at most two cells.",
+        "revision": "775ca8d9d299dbb9906105097d2cd8ea98746546",
+        "sha256": "8db58c7d1cacd5a4384a09905061e71b35ec260da676bada52359a8cb3f256f3"
+      },
+      "state": "preparing",
+      "target_digest": "9b965b922c2a2b5f33be731457b13bea3ca7136545934a26a47889ccfaaddce6"
+    }
+  }
 }
